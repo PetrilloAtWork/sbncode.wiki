@@ -22,7 +22,7 @@ Information on fitter comparison samples:
 
 h2. Introductions:
 
-* Introduction on September 9, 2019: https://cdcvs.fnal.gov/redmine/projects/sbncode/wiki/SBNCode_Introduction_99
+* Introduction on September 9, 2019: [SBNCode_Introduction_99]
 
 h2. CAFAna
 
