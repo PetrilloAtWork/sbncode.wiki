@@ -1,5 +1,5 @@
 Welcome to the sbncode wiki!
-h1. SBN Code
+# SBN Code
 
 This package contains code for SBN-wide simulation and analysis. This includes:
 
@@ -10,20 +10,20 @@ This package contains code for SBN-wide simulation and analysis. This includes:
 
 Note that the **sbnanalysis** subpackage is built separately; see the included README for more information.
 
-h2. SBNAnalysis Framework
+## SBNAnalysis Framework
 
 The SBNAnalysis framework is a **gallery**-based event analysis package. For more information, see the [[SBNAnalysis]] wiki page.
 
-h2. Event Samples
+## Event Samples
 
 Information on fitter comparison samples:
 
 * [[Fitter_Validation_NuMu_sample]]
 
-h2. Introductions:
+## Introductions:
 
 * Introduction on September 9, 2019: [SBNCode-Introduction-9-9]
 
-h2. CAFAna
+## CAFAna
 
 Some CAFAna notes here: [[CAFAna]]
