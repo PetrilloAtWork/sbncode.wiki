@@ -24,6 +24,10 @@ The special-casing of slices, where looping over them and cutting on them is a b
 
 # FlatCAFs
 
+ROOT has trouble with nested vectors in data structures. This occurs, for example, where we have a vector of dE/dx values within a vector of showers within a vector of slices. CAFAna's solution to this problem is "flatCAFs". These can be produced along with the regular ("nested") CAFs by adding the `FlatMaker` module to the end of the job configuration. Or they can be produced after the fact using the `convert_to_flat` executable. FlatCAFs may be used in CAFAna exactly as if they were regular CAFs, no changes to your code required. They don't suffer from the nested vectors problem, and they are often faster to read. It's a win-win!
+
+# Demo macros
+
 TODO
 
 # Data samples
