@@ -30,14 +30,15 @@ ROOT has trouble with nested vectors in data structures. This occurs, for exampl
 
 A set of scripts to get you up and running an analysis with CAF files and the CAFAna framework are contained in the `SBNAna/ananue/` directory. Both ICARUS and SBND have the same CAF file structure so you would only need to change your input file, and the variables and cuts to use according to your analysis and detector. 
 
-* helper.h It is not strictly necessary for you to have an equivalent file for your analysis, but it is strongly advised to help you keep your code organised. A few binnings and cuts are defined in this file, as well as structures (struct) to simplify the spectra making and plotting.
-* make_spectra.C This is the script that you want to run first. Here we define the input CAF file(s) to use, and the spectra that we want to save into a ROOT output file. What you'd want to take note on is how to load a CAF file and define a Spectrum. To run it type `cafe make_spectra.C` from your terminal. You can additionally use ROOT tags such as `-b` to _Run in batch mode without graphics_ following the `cafe` command, or `-q` to _Exit after processing command line macro files_. I personally use `cafe -bq` by default.
-* plot_spectra.C Fairly explicit. This script reads spectra from the ROOT file created by make_spectra.C and plots them. You can use your ROOT superpowers to further pimp your plots as much as you want (or have time and patience to). What you mostly want to take out of this script is how to load or open a spectrum and scale it.
+* **helper.h** It is not strictly necessary for you to have an equivalent file for your analysis, but it is strongly advised to help you keep your code organised. A few binnings and cuts are defined in this file, as well as structures (struct) to simplify the spectra making and plotting.
+* **make_spectra.C **This is the script that you want to run first. Here we define the input CAF file(s) to use, and the spectra that we want to save into a ROOT output file. What you'd want to take note on is how to load a CAF file and define a Spectrum. To run it type `cafe make_spectra.C` from your terminal. You can additionally use ROOT tags such as `-b` to _Run in batch mode without graphics_ following the `cafe` command, or `-q` to _Exit after processing command line macro files_. I personally use `cafe -bq` by default.
+* **plot_spectra.C** This script reads spectra from the ROOT file created by make_spectra.C and plots them. You can use your ROOT superpowers to further pimp your plots as much as you want (or have time and patience to). What you mostly want to take out of this script is how to load or open a spectrum and scale it.
 
 ### Tip
 It is good practice to separate your analysis in two steps
 1. Making the spectra and saving them.
 2. Plotting the spectra.
+
 This example runs in a couple of minutes because we are only reading from a single file and we use a very simple logic. However, it should not come by surprise if the first step takes at least one hour for a more complex analysis. It would be a pain to run these two processes in a single script to find out that a legend is misplaced or that your plot is not colour-blind friendly.
 
 # Data samples
