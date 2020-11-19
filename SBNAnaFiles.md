@@ -7,17 +7,19 @@ The basic structure of the Ana files consists of a few branches, mostly filled a
 Here is an example of the basic structure of an Ana file: 
 
 <pre>
-rec tree      ///  The main tree filled at the slice level variables 
+recTree  ///  The main tree filled at the slice level variables 
        |
-       --> slc        /// The tree with summary information about each slice. 
+       --> hdr      /// Metadata container: run, suborn, etc.
        |
-       --> reco     /// A branch with variables from the reconstructed objects like tracks, showers, etc. 
+       --> slc      /// The tree with summary information about each slice. 
        |
        --> mc       /// A branch with the MCTruth information of the neutrino interaction (or cosmic) most closely associated to the slice 
        |
-       --> spill     /// Information about the spill for that specific event
+       --> reco     /// A branch with variables from the reconstructed objects like tracks, showers, etc. 
        |
-       --> sel:     /// The results of ID algorithms and other useful variables for event selection.
+       --> crt_hits            /// CRT hits in the event
+       |
+       --> pass_flashtrig     /// Whether this record passed the flash trigger requirement
 </pre>
 
 ### _WORK IN PROGRESS_: Ana files are a work in progress. The goal is to settle on a structure and a set of variables to include in the files (the ones we know are needed by the oscillations analyses and more!) and add those variables to the existing CAFs as soon as possible.
@@ -56,7 +58,22 @@ Here are a few basic rules that can help:
 
  * Follow the implied naming conventions and style of the modules you are editing.
 
-# Instructions
+
+## Instructions
+
+| product/object | version |
+| --- | --- |
+| <current_working_branch> | develop |
+| <icarus_version> | v09_09_01 |
+| <sbnd_version> | v09_09_01 |
+| <larsoft_version> | v09_09_01 |
+| <larsoft_qualifiers> | e19:prof |
+
+To see the available product versions and qualifiers in your working {icarus, sbnd}gpvm use
+
+<pre>
+$ ups list -aK+ <productname>
+</pre>
 
 ## Step 0 Get the repo
 
@@ -68,20 +85,24 @@ $ source /cvmfs/sbnd.opensciencegrid.org/products/sbnd/setup
 $ source /cvmfs/icarus.opensciencegrid.org/products/icarus/setup_icarus.sh
 </pre>
 
+Set up the appropriate experiment's software version. This depends on what CAFAna files you intend to produce:
+<pre>
+$ setup {icarus,sbnd}code <{icarus,sbnd}_version> -q <{icarus,sbnd}_qualifiers>
+</pre>
 
-Now you can start a new repository with *sbncode* and checkout the branch *feature/sbncaf*. Explicitly,
+Now you can start a new repository with *sbncode* and checkout the <current_working_branch> branch. Explicitly,
 
 <pre>
-$ setup larsoft v08_40_00 -q e19:prof
+$ setup larsoft <larsoft_version> -q <larsoft_qualifiers>
 $ mkdir <my_directory>
 $ cd <my_directory>
 $ mrb newDev
-$ source localProducts_larsoft_v08_40_00_e19_prof/setup
+$ source localProducts_larsoft_<larsoft_version>*/setup # depends on qualifiers
 $ cd srcs
-$ mrb g sbncode
+$ mrb g https://github.com/SBNSoftware/sbncode
 $ cd sbncode
 $ git fetch origin
-$ git checkout feature/sbncaf
+$ git checkout <current_working_branch>
 $ cd sbncode
 $ mrbsetenv
 $ mrb install -j 4
@@ -90,10 +111,11 @@ $ mrb install -j 4
 As usual, whenever you log in to work on this branch, you will do: 
 
 <pre>
-$ source localProducts_larsoft_v08_40_00_e19_prof/setup
+$ source localProducts_larsoft_<larsoft_version>*/setup # depends on qualifiers
 $ cd srcs/sbndcode/sbndcode
 $ mrbsetenv
 </pre>
+
 
 If you are a developer, it is good practice to check that your local changes work before pushing them to the repository. Build your local branch, in <my_directory>/srcs/sbndcode/sbndcode, by typing the following command:
 
@@ -103,9 +125,8 @@ $ mrb install -j 4
 
 There are two main packages that are important to the AnaFile production and content: 
 
-* *CAFMaker* : A LArSoft module that gets the Analysis variables from slices in LArSoft files and creates an AnaFile per LArSoft input file. 
-
-* *StandardRecord* : The "record" we keep of the AnaFile structure. The contents and arrangement of the branches in the file. 
+* **CAFMaker** : A LArSoft module that gets the Analysis variables from slices in LArSoft files and creates an AnaFile per LArSoft input file. 
+* **StandardRecord** : The "record" we keep of the AnaFile structure. The contents and arrangement of the branches in the file. 
 
 
 Adding a variable to the AnaFiles requires the following: 
@@ -114,7 +135,7 @@ Adding a variable to the AnaFiles requires the following:
 
 > 2. Add your leaf/variable to the right *StandardRecord* branch or product. 
 
-> 3. Modify *CAFMaker* to fill the leaf/variable you created.
+> 3. Modify **CAFMaker** to fill the leaf/variable you created.
 
 
 
@@ -128,24 +149,19 @@ The instructions below, teach you how to make the two changes seen in the figure
 
 ## Step 1.1 Edit StandardRecord 
 
-       * To *add a branch*, start by creating new files *SR<your branch>.h* and *SR<your branch>.cxx*. You can copy the style from the existing ones. These files define the structure of the branches. Then, add variables to your branch.
+* To **add a branch**, start by creating new files *SR<your branch>.h* and *SR<your branch>.cxx*. You can copy the style from the existing ones. These files define the structure of the branches. Then, add variables to your branch.
+* To **add a variable** to a branch, edit the include file (*SRshower.h* / *SRSlice.h*) and add your variable to it.  Always provide a description of variables in the comments.
+* **Edit SR<your branch>.cxx**, initializing your variable with a value (for positive numbers, the convention is -5).*
+* **Add any new branches** to the classes_def.xml file in StandardRecord
 
-       * To *Add a variable* to a branch, edit the include file (*SRshower.h* / *SRSlice.h*) and add your variable to it.  Always provide a description of variables in the comments.
+## Step 2 Edit CAFMaker 
 
-       * *Edit SR<your branch>.cxx*, initializing your variable with a value (for positive numbers, the convention is -5).*
-
-       * *Add any new branches* to the classes_def.xml file in StandardRecord
-
-h2. Step 2 Edit CAFMaker 
-
-       * *Fill your variables* by creating new or edit existing filling function in CAFMaker. For this example, edit *CAFMaker/FillReco.cxx*, look for the function that fills the branch you want or make a new one. 
-
-       * If you created a new function, remember to add it to *FillReco.h* and add it to the code inside *CAFMaker* where you want it to fill the variable.
+* **Fill your variables** by creating new or edit existing filling function in CAFMaker. For this example, edit *CAFMaker/FillReco.cxx*, look for the function that fills the branch you want or make a new one. 
+* If you created a new function, remember to add it to *FillReco.h* and add it to the code inside *CAFMaker* where you want it to fill the variable.
 
 ## Step 3 Re-build and test 
 
-       * *Always verify that your added variables get filled correctly.* 
-
+* **Always verify that your added variables get filled correctly.** 
 
 ## Step 4 Commit AND Push  early and often
 
@@ -158,7 +174,7 @@ h2. Step 2 Edit CAFMaker
 Run the cafmakerjob fcl on a file with all the dataproducts, including reconstruction. 
 
 <pre>
-lar -c cafmakerjob.fcl <input_filename>
+lar -c cafmakerjob_{icarus,sbnd}.fcl <input_filename>
 </pre>
 
 
