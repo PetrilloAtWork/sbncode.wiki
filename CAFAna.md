@@ -45,8 +45,10 @@ This example runs in a couple of minutes because we are only reading from a sing
 
 From MCP2020A:
 
-Sample `official_MCP2020A_prodoverlay_corsika_cosmics_proton_genie_nu_spill_gsimple-configf-v1_tpc-configf-v1_tpc_reco2_sbnd1`
+Sample `official_MCP2020A_prodoverlay_corsika_cosmics_proton_genie_nu_spill_gsimple-configf-v1_tpc-configf-v1_tpc_reco2_sbnd1`:
 ```
 /pnfs/sbn/persistent/users/gputnam/PAC202A-CAF/sbnd-overlay.caf.root
 /pnfs/sbn/persistent/users/gputnam/PAC202A-CAF/sbnd-overlay.flat.root
 ```
+
+Processing is still ongoing -- these files will be updated as it happens.
