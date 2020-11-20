@@ -1,5 +1,3 @@
-NB: this page currently discusses the `feature/cafana_srslice` branch. This will be merged into `develop` soon.
-
 # Slice-based and spill-based analysis
 
 `CAFMaker` produces one `StandardRecord` object per `art::Event`, _i.e._ one per beam spill / readout window.
