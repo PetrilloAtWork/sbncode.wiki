@@ -49,9 +49,4 @@ Sample `official_MCP2020A_prodoverlay_corsika_cosmics_proton_genie_nu_spill_gsim
 /pnfs/sbn/persistent/users/gputnam/MCP2020A-CAF/sbnd-overlay.flat.root
 ```
 
-## Sample for December 2020 PAC event selection studies:
-SBND /pnfs/sbnd/persistent/users/etyley/CAF/
-
-ICARUS /pnfs/sbnd/persistent/users/dmendez/Test/
-
 Processing is still ongoing -- these files will be updated as it happens.
