@@ -64,9 +64,9 @@ Here are a few basic rules that can help:
 | product/object | version |
 | --- | --- |
 | <current_working_branch> | develop |
-| <icarus_version> | v09_09_01 |
-| <sbnd_version> | v09_09_01 |
-| <larsoft_version> | v09_09_01 |
+| <icarus_version> | v09_19_00_02 |
+| <sbnd_version> | v09_09_00_02 |
+| <larsoft_version> | v09_19_00 |
 | <larsoft_qualifiers> | e19:prof |
 
 To see the available product versions and qualifiers in your working {icarus, sbnd}gpvm use
@@ -77,10 +77,9 @@ $ ups list -aK+ <productname>
 
 ## Step 0 Get the repo
 
-First of all make sure to source the *MicroBooNE, SBND and ICARUS* products:
+First of all make sure to source the *ICARUS* or *SBND* product:
 
 <pre>
-$ source /cvmfs/uboone.opensciencegrid.org/products/setup
 $ source /cvmfs/sbnd.opensciencegrid.org/products/sbnd/setup
 $ source /cvmfs/icarus.opensciencegrid.org/products/icarus/setup_icarus.sh
 </pre>
